@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  civicassist:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - APP_ENV=production
+      - VECTOR_STORE_PATH=/app/data/vector_store
+      - DOCUMENTS_PATH=/app/data/documents
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
